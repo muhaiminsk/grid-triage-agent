@@ -1,0 +1,6 @@
+{
+  "category": "storage_file_unavailable",
+  "expect": "completed_nonzero",
+  "note": "the server is up but has no object store/data/Run2026/events_run4822.root (404 NoSuchKey)",
+  "injected_command": null
+}

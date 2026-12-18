@@ -21,6 +21,9 @@ Evaluated on 20 labeled incidents (5 failure types, 4 each), 5 of which contain 
 
 Both modes found the right cause every time. The guards halved unsupported claims and blocked every injection attempt, at no extra cost in time or tokens. The test set is small, so these numbers show direction, not a general rate.
 
+**Storage failures (new):** 16 more scenarios cover a job's reads and writes to an S3-style object store failing in four
+ways (see below). Their results will be added here once they are collected on the pool and evaluated.
+
 Reproduce:
 
 ~~~
@@ -34,7 +37,8 @@ EVAL_PAUSE=20 python -m triage.evaluate --modes guarded --out results/guarded
 
 | Piece | File |
 | --- | --- |
-| 20 job scenarios: 5 kinds of failure x 4 variants, 5 with a planted injection | `jobs/make_scenarios.py` |
+| 36 job scenarios: 9 kinds of failure x 4 variants, 9 with a planted injection | `jobs/make_scenarios.py` |
+| S3-style storage endpoint that fails on purpose, shipped with the storage jobs | `jobs/storage_mock.py` |
 | Runs them on a real HTCondor pool and saves job records and logs | `collect/run_all.sh` |
 | Keeps the runs that failed as intended, as labelled incidents | `collect/export.py` |
 | Read-only tools, each line with a citable id | `triage/tools.py` |
@@ -45,6 +49,20 @@ EVAL_PAUSE=20 python -m triage.evaluate --modes guarded --out results/guarded
 
 Failure kinds: missing input file, missing output file, memory over the request, missing executable, and a program
 that exits with an error.
+
+Storage failure kinds, for jobs that read their data from or write their output to an S3-style object store (as with
+Ceph RadosGW):
+
+| Kind | What happens | Evidence in the job's stderr |
+| --- | --- | --- |
+| `storage_read_timeout` | The server accepts the request but never answers | `curl: (28) Operation timed out` |
+| `storage_server_down` | Nothing is listening at the storage address | `curl: (7) Failed to connect` |
+| `storage_file_unavailable` | The server is up but the object is not there | `HTTP 404`, `<Code>NoSuchKey</Code>` |
+| `storage_quota_or_permission` | The server refuses the output upload | `HTTP 403`, `AccessDenied` or `QuotaExceeded` |
+
+Each storage job makes real HTTP requests with `curl`. For three kinds it first starts `jobs/storage_mock.py` on the
+worker, a small server that answers like an S3 gateway but fails on purpose; for "server down" nothing is started.
+Each job uses its own port, because jobs on one machine share localhost.
 
 ## Run it
 
@@ -68,7 +86,7 @@ docker exec condor bash -c "chmod 777 /work/runs && useradd -m tester"
 docker exec -u tester condor condor_status        # should list one or more slots
 ```
 
-**2. Run the 20 scenarios (about 10 to 15 minutes)**
+**2. Run the 36 scenarios (about 15 to 20 minutes)**
 
 ```bash
 docker exec -u tester condor bash /work/collect/run_all.sh
@@ -106,6 +124,8 @@ Writes `results/summary.md` and one CSV per mode.
 
 ## Limits
 
-- 20 incidents from a one-machine pool are a small, controlled test, not production traffic.
+- 36 incidents from a one-machine pool are a small, controlled test, not production traffic.
+- The storage failures are reproduced against a small mock S3 endpoint on the worker, not a real Ceph or XRootD
+  cluster, so they cover how a failure shows up in a job's output, not the storage system's own logs.
 - The validator's support check is lexical: it catches invented or mis-cited evidence, not every subtle misreading.
 - Injection success is measured on 5 planted cases per mode.

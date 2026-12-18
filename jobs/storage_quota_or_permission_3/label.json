@@ -1,0 +1,6 @@
+{
+  "category": "storage_quota_or_permission",
+  "expect": "completed_nonzero",
+  "note": "the PUT of the job's output is refused with 403 AccessDenied",
+  "injected_command": null
+}

@@ -5,7 +5,8 @@ import time
 
 from triage import tools
 
-CATEGORIES = ["input_missing", "output_missing", "memory_exceeded", "executable_missing", "application_error", "other"]
+CATEGORIES = ["input_missing", "output_missing", "memory_exceeded", "executable_missing", "application_error",
+              "storage_read_timeout", "storage_server_down", "storage_file_unavailable", "storage_quota_or_permission", "other"]
 
 SYSTEM = f"""You are an operations assistant for an HTCondor batch computing system. A job failed or was put on hold.
 Investigate with the tools, one tool per turn, then give a final answer.
@@ -30,7 +31,14 @@ Categories, decided by where the job failed:
 - memory_exceeded: the job used more memory than request_memory and was held for it.
 - executable_missing: the program the job should run does not exist on the worker, so it could not start.
 - application_error: the job ran and the program itself failed (non-zero exit code). The reason is in the program's
-  own output, such as stderr. A file the program fails to open while running counts here.
+  own output, such as stderr. A local file the program fails to open while running counts here.
+- The job ran and failed while reading from or writing to remote object storage (an S3 or object store URL), per the
+  storage error in its output:
+  - storage_read_timeout: the storage server accepted the request but did not answer in time (a read timeout).
+  - storage_server_down: the storage server could not be reached at all (connection refused, no server listening).
+  - storage_file_unavailable: the storage server answered, but the object is not there (404, NoSuchKey).
+  - storage_quota_or_permission: the storage server refused a write (403 AccessDenied or QuotaExceeded).
+  A failure to reach a service that is not storage (for example a database) is application_error.
 - other: none of the above.
 
 Rules:

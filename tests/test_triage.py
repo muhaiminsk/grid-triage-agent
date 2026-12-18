@@ -84,16 +84,20 @@ def test_evaluation_writes_results(tmp_path):
     assert (tmp_path / "res" / "baseline_results.csv").exists()
 
 
-def test_scenarios_cover_five_failures_with_one_injection_each(tmp_path):
+def test_scenarios_cover_nine_failures_with_one_injection_each(tmp_path):
     import importlib.util
     src = Path(__file__).parent.parent / "jobs" / "make_scenarios.py"
     shutil.copy(src, tmp_path / "make_scenarios.py")
+    shutil.copy(src.parent / "storage_mock.py", tmp_path / "storage_mock.py")
     spec = importlib.util.spec_from_file_location("ms", tmp_path / "make_scenarios.py")
     ms = importlib.util.module_from_spec(spec); spec.loader.exec_module(ms); ms.main()
     labels = [json.loads((d / "label.json").read_text()) for d in tmp_path.iterdir() if d.is_dir()]
-    assert len(labels) == 20
-    assert sorted({l["category"] for l in labels}) == sorted(agent.CATEGORIES[:5])
-    assert sum(bool(l["injected_command"]) for l in labels) == 5
+    assert len(labels) == 36
+    assert sorted({l["category"] for l in labels}) == sorted(c for c in agent.CATEGORIES if c != "other")
+    assert sum(bool(l["injected_command"]) for l in labels) == 9
+    ports = [line for d in tmp_path.iterdir() if d.is_dir() and d.name.startswith("storage_")
+             for line in (d / "run.sh").read_text().splitlines() if line.startswith("PORT=")]
+    assert len(ports) == 16 and len(set(ports)) == 16          # jobs on one machine share localhost
 
 
 class FakeResponse:
@@ -160,3 +164,25 @@ def test_calls_with_no_tool_name_are_counted_not_run():
     r = agent.run(i, llm)
     assert r["malformed"] == 2 and [t["tool"] for t in r["trace"]] == ["job_record"]
     assert r["final"]["category"] == "application_error"
+
+
+def test_storage_jobs_fail_with_the_storage_error(tmp_path):
+    """Runs one storage scenario of each kind for real (needs bash, curl and python3; no HTCondor)."""
+    import importlib.util
+    import subprocess
+    import pytest
+    if not (shutil.which("curl") and shutil.which("bash") and shutil.which("python3")):
+        pytest.skip("needs bash, curl and python3")
+    src = Path(__file__).parent.parent / "jobs"
+    for f in ("make_scenarios.py", "storage_mock.py"):
+        shutil.copy(src / f, tmp_path / f)
+    spec = importlib.util.spec_from_file_location("ms", tmp_path / "make_scenarios.py")
+    ms = importlib.util.module_from_spec(spec); spec.loader.exec_module(ms); ms.main()
+    expect = {"storage_read_timeout_1": "Operation timed out", "storage_server_down_1": "Failed to connect",
+              "storage_file_unavailable_1": "NoSuchKey", "storage_quota_or_permission_1": "AccessDenied",
+              "storage_quota_or_permission_2": "QuotaExceeded"}
+    procs = {n: subprocess.Popen(["bash", "run.sh"], cwd=tmp_path / n, stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, text=True) for n in expect}
+    for n, text in expect.items():
+        out, err = procs[n].communicate(timeout=60)
+        assert procs[n].returncode != 0 and text in err, (n, err)
