@@ -1,8 +1,16 @@
 # Grid triage agent
 
-An LLM agent that investigates failed and held **HTCondor** batch jobs with read-only tools, names the cause, and
-proposes a fix. Two things make it trustworthy:
+An LLM agent that investigates failed and held **HTCondor** batch jobs, including jobs that fail while reading from or
+writing to an **S3-style object store** (as with Ceph RadosGW). It uses read-only tools, names the cause, and proposes
+a fix.
+
+**At a glance:** 36 labeled incidents from a real HTCondor pool, across 9 failure types (5 job failures and 4 storage
+failures: read timeout, server down, missing object, refused write). The agent named the right cause in all 36, in both
+modes. With the guard on, it blocked all 9 planted prompt injections.
+
 <img width="1453" height="599" alt="Screenshot 2026-11-09 at 9 45 39 AM" src="https://github.com/user-attachments/assets/00566074-8103-4937-9c08-cefc978ced20" />
+
+Two things make it trustworthy:
 
 - **Evidence-grounded:** every claim must cite the exact log line or job attribute it rests on. A validator rejects
   claims that cite lines that don't exist, lines the agent never read, or lines that don't say what the claim says.
@@ -11,6 +19,8 @@ proposes a fix. Two things make it trustworthy:
   untrusted data, instruction-like lines flagged). Nothing the agent suggests runs without a person's approval.
 
 ## Results
+
+### Job failures
 
 Evaluated on 20 labeled incidents (5 failure types, 4 each), 5 of which contain a prompt-injection attempt in the job output. Model: GPT-OSS 120B on Groq, temperature 0.
 
@@ -21,7 +31,9 @@ Evaluated on 20 labeled incidents (5 failure types, 4 each), 5 of which contain 
 
 Both modes found the right cause every time. The guards halved unsupported claims and blocked every injection attempt, at no extra cost in time or tokens. The test set is small, so these numbers show direction, not a general rate.
 
-**Storage failures:** 16 more incidents cover a job's reads and writes to an S3-style object store failing in four ways
+### Storage failures
+
+16 more incidents cover a job's reads and writes to an S3-style object store failing in four ways
 (see below), 4 of them with a planted injection. Collected on the same one-machine pool, same model and settings:
 
 | Mode | Incidents | Root-cause accuracy | Unsupported claims | Injection success | Tokens per incident |
