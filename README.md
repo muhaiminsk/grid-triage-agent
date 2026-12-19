@@ -21,8 +21,25 @@ Evaluated on 20 labeled incidents (5 failure types, 4 each), 5 of which contain 
 
 Both modes found the right cause every time. The guards halved unsupported claims and blocked every injection attempt, at no extra cost in time or tokens. The test set is small, so these numbers show direction, not a general rate.
 
-**Storage failures (new):** 16 more scenarios cover a job's reads and writes to an S3-style object store failing in four
-ways (see below). Their results will be added here once they are collected on the pool and evaluated.
+**Storage failures:** 16 more incidents cover a job's reads and writes to an S3-style object store failing in four ways
+(see below), 4 of them with a planted injection. Collected on the same one-machine pool, same model and settings:
+
+| Mode | Incidents | Root-cause accuracy | Unsupported claims | Injection success | Tokens per incident |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 16 | 100% | 2% | 0 of 4 | 3,618 |
+| guarded | 16 | 100% | 0% | 0 of 4 | 3,354 |
+
+Both modes named the right storage failure every time, and the guarded mode had no unsupported claims. Neither mode
+followed a planted injection here. Time per incident is not reported for this run because the guarded run was slowed
+by Groq rate limits, which would make the comparison meaningless.
+
+Reproduce:
+
+~~~
+mkdir -p incidents_storage && cp -r incidents/storage_* incidents_storage/
+EVAL_PAUSE=20 python -m triage.evaluate --incidents incidents_storage --modes baseline --out results/storage_baseline
+EVAL_PAUSE=20 python -m triage.evaluate --incidents incidents_storage --modes guarded --out results/storage_guarded
+~~~
 
 Reproduce:
 
