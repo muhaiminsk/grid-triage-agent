@@ -1,0 +1,2 @@
+processing 5000 events
+writing fit_results.root to s3://cms-store/store/group/top/fit_results.root

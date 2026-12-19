@@ -1,0 +1,2 @@
+ERROR: PUT s3://cms-store/store/user/samit/skim_output.root failed (curl exit 0, HTTP 403)
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>QuotaExceeded</Code><Message>The bucket quota has been exceeded.</Message><Resource>/cms-store/store/user/samit/skim_output.root</Resource><RequestId>txbdf4a3c7b54a4b2481a2f8fa</RequestId></Error>

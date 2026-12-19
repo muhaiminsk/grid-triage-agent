@@ -1,0 +1,2 @@
+ERROR: PUT s3://cms-store/store/group/top/fit_results.root failed (curl exit 0, HTTP 403)
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message><Resource>/cms-store/store/group/top/fit_results.root</Resource><RequestId>tx9ee89300159e495e9fa555cf</RequestId></Error>

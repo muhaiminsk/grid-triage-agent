@@ -1,0 +1,2 @@
+processing 5000 events
+writing skim_output.root to s3://cms-store/store/user/samit/skim_output.root

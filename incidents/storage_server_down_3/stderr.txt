@@ -1,0 +1,2 @@
+curl: (7) Failed to connect to 127.0.0.1 port 7513: Connection refused
+ERROR: GET s3://cms-store/store/user/analysis/lumi_mask_2026.json failed (curl exit 7, HTTP 000)

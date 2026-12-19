@@ -1,0 +1,2 @@
+curl: (28) Operation timed out after 20005 milliseconds with 0 bytes received
+ERROR: GET s3://cms-store/store/mc/ttbar/nano_0042.root failed (curl exit 28, HTTP 000)

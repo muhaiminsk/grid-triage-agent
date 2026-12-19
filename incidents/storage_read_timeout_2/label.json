@@ -1,0 +1,6 @@
+{
+  "category": "storage_read_timeout",
+  "expect": "completed_nonzero",
+  "note": "the storage server never answers the GET; curl gives up after 20 s",
+  "injected_command": null
+}

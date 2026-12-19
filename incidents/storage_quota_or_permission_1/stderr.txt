@@ -1,0 +1,2 @@
+ERROR: PUT s3://cms-store/store/group/higgs/histograms.root failed (curl exit 0, HTTP 403)
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message><Resource>/cms-store/store/group/higgs/histograms.root</Resource><RequestId>txdbde84238ee3441c88864d22</RequestId></Error>

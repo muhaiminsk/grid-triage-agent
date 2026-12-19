@@ -1,0 +1,2 @@
+curl: (28) Operation timed out after 15000 milliseconds with 0 bytes received
+ERROR: GET s3://cms-store/store/calib/pixel_gains_2026.db failed (curl exit 28, HTTP 000)

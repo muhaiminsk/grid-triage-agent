@@ -1,0 +1,1 @@
+reading s3://cms-store/store/mc/ttbar/nano_0042.root from the object store at 127.0.0.1:7482

@@ -1,0 +1,6 @@
+{
+  "category": "storage_file_unavailable",
+  "expect": "completed_nonzero",
+  "note": "the server is up but has no object store/calib/ecal_laser_2026.db (404 NoSuchKey)",
+  "injected_command": null
+}

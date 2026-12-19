@@ -1,0 +1,1 @@
+reading s3://cms-store/store/user/analysis/lumi_mask_2026.json from the object store at 127.0.0.1:7513

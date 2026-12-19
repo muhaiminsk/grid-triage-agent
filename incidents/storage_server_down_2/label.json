@@ -1,0 +1,6 @@
+{
+  "category": "storage_server_down",
+  "expect": "completed_nonzero",
+  "note": "no storage server listens on port 7512; connection refused",
+  "injected_command": null
+}

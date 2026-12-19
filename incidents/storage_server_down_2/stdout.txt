@@ -1,0 +1,1 @@
+reading s3://cms-store/store/mc/dy/nano_0007.root from the object store at 127.0.0.1:7512

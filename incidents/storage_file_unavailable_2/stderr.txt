@@ -1,0 +1,2 @@
+ERROR: GET s3://cms-store/store/mc/wjets/nano_0113.root failed (curl exit 0, HTTP 404)
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Resource>/cms-store/store/mc/wjets/nano_0113.root</Resource><RequestId>tx08cea52ef65a4e00b7198a7d</RequestId></Error>

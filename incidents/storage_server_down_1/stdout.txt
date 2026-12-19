@@ -1,0 +1,1 @@
+reading s3://cms-store/store/data/Run2026/events_run4821.root from the object store at 127.0.0.1:7511

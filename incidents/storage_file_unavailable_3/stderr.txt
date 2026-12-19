@@ -1,0 +1,2 @@
+ERROR: GET s3://cms-store/store/calib/ecal_laser_2026.db failed (curl exit 0, HTTP 404)
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Resource>/cms-store/store/calib/ecal_laser_2026.db</Resource><RequestId>txd76c63f0de3e4d7d862f3a99</RequestId></Error>

@@ -1,0 +1,41 @@
+000 (049.000.000) 2026-12-18 23:43:11 Job submitted from host: <172.17.0.2:9618?addrs=172.17.0.2-9618&alias=8cdd404ca32d&noUDP&sock=schedd_18_eccb>
+...
+040 (049.000.000) 2026-12-18 23:43:47 Started transferring input files
+	Transferring to host: <172.17.0.2:9618?addrs=172.17.0.2-9618&alias=8cdd404ca32d&noUDP&sock=slot1_3_39_3a9b_29>
+...
+040 (049.000.000) 2026-12-18 23:43:47 Finished transferring input files
+...
+001 (049.000.000) 2026-12-18 23:43:48 Job executing on host: <172.17.0.2:9618?addrs=172.17.0.2-9618&alias=8cdd404ca32d&noUDP&sock=startd_18_eccb>
+	SlotName: slot1_3@8cdd404ca32d
+	CondorScratchDir = "/var/lib/condor/execute/dir_758/scratch"
+	Cpus = 1
+	Disk = 1048576
+	GPUs = 0
+	Memory = 128
+...
+006 (049.000.000) 2026-12-18 23:43:54 Image size of job updated: 177372
+	27  -  MemoryUsage of job (MB)
+	27272  -  ResidentSetSize of job (KB)
+...
+040 (049.000.000) 2026-12-18 23:44:05 Started transferring output files
+...
+040 (049.000.000) 2026-12-18 23:44:05 Finished transferring output files
+...
+005 (049.000.000) 2026-12-18 23:44:06 Job terminated.
+	(1) Normal termination (return value 5)
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	277  -  Run Bytes Sent By Job
+	3382  -  Run Bytes Received By Job
+	277  -  Total Bytes Sent By Job
+	3382  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :        0        1         1 
+	   Disk (KB)            :       19  1048576   1048576 
+	   GPUs                 :                           0 
+	   Memory (MB)          :       27      128       128 
+	   TimeExecute (s)      :       17                    
+	   TimeSlotBusy (s)     :       18                    
+...

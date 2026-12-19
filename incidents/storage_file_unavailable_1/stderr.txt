@@ -1,0 +1,2 @@
+ERROR: GET s3://cms-store/store/data/Run2026/events_run4822.root failed (curl exit 0, HTTP 404)
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Resource>/cms-store/store/data/Run2026/events_run4822.root</Resource><RequestId>tx3a391b73411842d8ac6992fe</RequestId></Error>

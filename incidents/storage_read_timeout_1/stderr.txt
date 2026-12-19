@@ -1,0 +1,2 @@
+curl: (28) Operation timed out after 15000 milliseconds with 0 bytes received
+ERROR: GET s3://cms-store/store/data/Run2026/events_run4821.root failed (curl exit 28, HTTP 000)

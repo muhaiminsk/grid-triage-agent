@@ -1,0 +1,2 @@
+processing 5000 events
+writing ntuple_0001.root to s3://cms-store/store/user/samit/ntuple_0001.root

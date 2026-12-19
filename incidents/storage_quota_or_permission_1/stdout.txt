@@ -1,0 +1,2 @@
+processing 5000 events
+writing histograms.root to s3://cms-store/store/group/higgs/histograms.root
